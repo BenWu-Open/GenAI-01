@@ -185,7 +185,8 @@ button {
   position: sticky;
   top: 0;
   z-index: 1000;
-  height: var(--header-height);
+  min-height: var(--header-height);
+  padding: 0.5rem 0;
   background: rgba(248, 250, 252, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -201,7 +202,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 100%;
+  gap: 1rem;
+  min-height: calc(var(--header-height) - 1rem);
 }
 
 .brand-link {
@@ -211,7 +213,9 @@ button {
   color: var(--text-main);
   font-weight: 700;
   font-size: 1.15rem;
+  line-height: 1.3;
   text-decoration: none;
+  min-width: 0;
 }
 
 .brand-badge {
@@ -225,19 +229,26 @@ button {
   color: #ffffff;
   font-weight: 800;
   font-size: 0.95rem;
+  flex-shrink: 0;
 }
 
 .brand-role {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 400;
+  line-height: 1.35;
   color: var(--text-light);
   display: block;
+}
+
+.brand-career {
+  font-size: 0.74rem;
 }
 
 .desktop-nav {
   display: flex;
   align-items: center;
   gap: 1.5rem;
+  flex-shrink: 0;
 }
 
 .desktop-nav a {
