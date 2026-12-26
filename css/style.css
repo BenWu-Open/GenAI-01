@@ -758,6 +758,152 @@ button {
 }
 
 /* --------------------------------------------------------------------------
+   CGU 2026-Fall Hero Showcase Section
+   -------------------------------------------------------------------------- */
+.cgu-hero-section {
+  position: relative;
+  background: radial-gradient(circle at 90% 10%, var(--primary-subtle) 0%, transparent 45%),
+              linear-gradient(180deg, var(--bg-body) 0%, var(--bg-subtle) 100%);
+}
+
+[data-theme="dark"] .cgu-hero-section {
+  background: radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.12) 0%, transparent 45%),
+              linear-gradient(180deg, var(--bg-body) 0%, rgba(19, 28, 49, 0.65) 100%);
+}
+
+.research-badge--presented {
+  background: var(--primary-subtle);
+  color: var(--primary);
+}
+
+.research-badge--created {
+  background: rgba(5, 150, 105, 0.12);
+  color: var(--accent-emerald);
+}
+
+.cgu-icon--created {
+  background: rgba(5, 150, 105, 0.12);
+  color: var(--accent-emerald);
+}
+
+.cgu-featured-card {
+  grid-column: 1 / -1;
+}
+
+.cgu-featured-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  gap: 2rem;
+  align-items: stretch;
+  width: 100%;
+}
+
+.cgu-poster-link {
+  position: relative;
+  display: block;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+  min-height: 320px;
+}
+
+.cgu-poster-img {
+  width: 100%;
+  height: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.35s ease;
+}
+
+.cgu-poster-link:hover .cgu-poster-img {
+  transform: scale(1.03);
+}
+
+.cgu-poster-caption {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full);
+  transition: background-color 0.2s ease;
+}
+
+.cgu-poster-link:hover .cgu-poster-caption {
+  background: var(--primary);
+}
+
+.cgu-featured-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.cgu-featured-content code,
+#modal-body code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--bg-subtle);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  color: var(--text-main);
+}
+
+.cgu-role-callout {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border-left: 3px solid var(--accent-emerald);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.55;
+}
+
+.cgu-role-callout strong {
+  color: var(--text-main);
+}
+
+.modal-poster-preview {
+  display: block;
+  margin: 0.75rem 0 1.25rem;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.modal-poster-preview img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.modal-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.modal-links-row .btn {
+  padding: 0.55rem 1rem;
+  font-size: 0.86rem;
+}
+
+/* --------------------------------------------------------------------------
    Field Work Experiences Section
    -------------------------------------------------------------------------- */
 .fieldwork-grid {
@@ -1335,6 +1481,19 @@ button {
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
+
+  .cgu-featured-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .cgu-poster-link {
+    min-height: 240px;
+  }
+
+  .cgu-poster-img {
+    max-height: 360px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -1388,7 +1547,8 @@ button {
   .toast,
   .avatar-upload-hint,
   .avatar-upload-trigger,
-  .research-expand-trigger {
+  .research-expand-trigger,
+  .cgu-poster-caption {
     display: none !important;
   }
 
